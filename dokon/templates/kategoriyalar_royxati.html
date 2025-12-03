@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kataloglar Ro'yxati</title>
+    <style>
+        /* Umumiy Stillar */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; /* Ochiq kulrang fon */
+            padding: 30px; 
+            color: #333;
+            margin: 0;
+        }
+
+        /* Sarlavha */
+        h1 { 
+            text-align: center;
+            color: #1a1a1a;
+            font-size: 32px;
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #007bff; /* Moviy aksent */
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Ro'yxat */
+        ul {
+            list-style: none;
+            padding: 0;
+            display: flex; /* Elementlarni yonma-yon joylashtirish */
+            flex-wrap: wrap; /* Kenglik yetmasa, pastga o'tish */
+            gap: 20px; /* Elementlar orasidagi bo'shliq */
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Har bir ro'yxat elementi */
+        li {
+            flex: 1 1 calc(33.333% - 20px); /* Katta ekranlarda 3 tadan joylashish */
+            min-width: 250px; /* Kichik ekranlarda kichikroq bo'lmasligi uchun */
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden; /* Kontentni chegaradan chiqarmaslik */
+        }
+        
+        /* Hover effekti */
+        li:hover {
+            transform: translateY(-5px); /* Karta yuqoriga ko'tariladi */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Soya kuchayadi */
+        }
+
+        /* Havola (A tagi) */
+        a {
+            display: block;
+            text-decoration: none;
+            color: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #007bff; /* Hoverda rang o'zgarishi */
+        }
+        
+        /* Bo'sh ro'yxat holati */
+        .empty-message {
+            text-align: center;
+            font-size: 18px;
+            color: #777;
+            width: 100%;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kataloglar Ro'yxati</h1>
+
+    <ul>
+        {% for k in kategoriyalar %}
+            <li>
+                {# URLs.py dagi 'kategoriya_soatlari' nomli yo'ldan foydalanib, unga kategoriya ID sini (k.id) o'tkazamiz. #}
+                <a href="{% url 'kategoriya_soatlari' kategoriya_id=k.id %}">
+                    {{ k.nomi }}
+                </a>
+            </li>
+        {% empty %}
+            <li class="empty-message">Hozircha kataloglar (brendlar) mavjud emas.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Bosh Sahifa - Soat Do'koni</title>
+    <style>
+        /* Umumiy Stillar */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; /* Ochiq kulrang fon */
+            margin: 0; 
+            padding: 0;
+            color: #333;
+        }
+
+        /* Sarlavha */
+        .header {
+            background: #1a1a1a; /* To'q qora (Dark/Premium) fon */
+            padding: 40px 25px;
+            text-align: center;
+            color: #ffffff; /* Oq matn */
+            font-size: 32px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+        }
+
+        /* Katalog Bloki (Kartochka) */
+        .blok {
+            width: 80%;
+            max-width: 400px; /* Karta kengligini chegaralash */
+            margin: 0 auto; /* O'rtaga joylash */
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            font-size: 24px;
+            color: #007bff; /* Moviy aksent rangi */
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 500;
+        }
+        
+        /* Havola */
+        a { 
+            text-decoration: none; 
+            display: block; /* Blok to'liq bosilishi uchun */
+        }
+        
+        /* Hover effekti */
+        .blok:hover {
+            transform: translateY(-5px); /* Karta yuqoriga ko'tariladi */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            color: #4c6ef5; /* Hoverda biroz o'zgarishi */
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">Soat Dokoni.uz ga Xush Kelibsiz!</div>
+
+{# Kataloglar ro'yxatiga o'tish tugmasi #}
+<a href="{% url 'kategoriyalar_royxati' %}">
+    <div class="blok">Kataloglar Ro'yxati</div>
+</a>
+
+</body>
+</html>

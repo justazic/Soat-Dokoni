@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ soat.nomi }} - Batafsil</title>
+    <style>
+        /* Umumiy Stillar */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            background: #f0f2f5; /* Ochiq kulrang fon */
+            padding: 30px; 
+            color: #333;
+        }
+        
+        /* Asosiy Konteyner */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff; /* Oq fon */
+            padding: 40px;
+            border-radius: 15px; /* Yumaloq burchaklar */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Chuqurroq, "premium" soya */
+            transition: transform 0.3s ease;
+        }
+
+        /* Mahsulot Sarlavhasi */
+        h1 { 
+            color: #1a1a1a; /* To'q rang */
+            font-size: 32px;
+            border-bottom: 3px solid #007bff; /* Moviy aksent */
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+        }
+
+        /* Batafsil Ma'lumotlar Bloklari */
+        .details p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .details p strong { 
+            color: #007bff; /* Moviy rangni saqlaymiz */
+            display: inline-block;
+            min-width: 120px; /* Kalit so'zlar uchun joy ajratish */
+        }
+        
+        /* Tavsif Qismi */
+        .description { 
+            margin-top: 30px; 
+            padding-top: 30px; 
+            border-top: 1px solid #ddd; /* Ochiqroq ajratuvchi chiziq */
+        }
+        .description h2 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .description p {
+            color: #555;
+            font-size: 16px;
+            text-align: justify; /* Matnni tekislash */
+        }
+
+        /* Orqaga Qaytish Havolasi */
+        .back-link { 
+            display: inline-block; 
+            margin-bottom: 25px; 
+            color: #007bff; 
+            text-decoration: none; 
+            font-size: 16px;
+            padding: 8px 15px;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .back-link:hover {
+            background-color: #007bff; /* Hover effekti */
+            color: white;
+        }
+
+        /* Narxni Ajratish (Ixtiyoriy) */
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e74c3c; /* Qizil rang orqali e'tiborni tortish */
+        }
+        .details .price strong {
+            color: #e74c3c;
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    {# Orqaga qaytish havolasi: Shu kategoriyaning barcha soatlari ro'yxatiga qaytish #}
+    <a href="{% url 'kategoriya_soatlari' kategoriya_id=soat.kategoriya.id %}" class="back-link">
+        ← {{ soat.kategoriya.nomi }} katalogiga qaytish
+    </a>
+
+    <h1>{{ soat.nomi }}</h1>
+
+    <div class="details">
+        <p><strong>Kategoriya:</strong> {{ soat.kategoriya.nomi }}</p>
+        <p class="price"><strong>Narxi:</strong> {{ soat.narx }} so'm</p>
+    </div>
+
+    <div class="description">
+        <h2>Tavsif</h2>
+        <p>{{ soat.tavsif|linebreaksbr }}</p>
+    </div>
+    
+</div>
+
+</body>
+</html>
